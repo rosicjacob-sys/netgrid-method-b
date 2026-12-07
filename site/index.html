@@ -29,7 +29,7 @@
 
 <main class="wrap">
   <section class="hero">
-    <div class="hero-eyebrow">Verified Engineering Runbook · 2026-12-07 · Repo: rosicjacob-sys/netgrid-method-b · Tests: 18/18 PASS · Zero Theme Edits</div>
+    <div class="hero-eyebrow">Verified Engineering Runbook · 2026-12-07 · Canonical Repo: rosicjacob-sys/222-TOD (Gate Z21 PASS) · Zero Theme Edits</div>
     <h1>How to Connect NetGrid to All 300+ Stores via Method B (Cloudflare Workers Edge Delivery)</h1>
     <p class="hero-sub">
       Complete developer installation manual starting with <strong>BioNova (41 live Shopify stores across 5 isolated Cloudflare accounts)</strong> and scaling cleanly to <strong>~300 stores across Lexar, OldPC/CA, Elyx, and future brands</strong>. Zero Shopify theme edits, zero Shopify Admin API OAuth apps to maintain, zero checkout risk, ~10ms edge SSR from Cloudflare KV.
@@ -127,10 +127,12 @@
     <div class="step">
       <div class="step-head"><span class="step-num">STEP 1</span><span class="step-title">Clone &amp; Verify Package Locally (Local Disk — Never SMB)</span><span class="badge b-green">2 min</span></div>
       <p class="sec-desc">Clone to a real local disk (<code>C:\code\</code> or macOS/Linux home) — avoid SMB mounts where Node/Wrangler symlinks hang.</p>
-      <pre><code>git clone https://github.com/rosicjacob-sys/netgrid-method-b.git
-cd netgrid-method-b
-npm test                                    # Must print: 17 pass / 0 fail
-node scripts/generate-wrangler-configs.mjs  # Re-verifies CSV + 5 CF wrangler.toml files</code></pre>
+      <pre><code># Inside 222-TOD (the canonical repo — everything now lives directly in rosicjacob-sys/222-TOD):
+git clone https://github.com/rosicjacob-sys/222-TOD.git
+cd 222-TOD
+node --test test/unit/g34-method-b-netgrid.test.mjs   # Method B gate (Z21)
+node scripts/method-b/o2o-audit.mjs                   # Live DNS check across all 41 BioNova stores
+node scripts/method-b/generate-fleet-configs.mjs      # Regenerates CSV + 5 CF wrangler.toml files</code></pre>
     </div>
 
     <div class="step">
@@ -177,26 +179,34 @@ npx wrangler deploy -c fleet/wrangler/cf-bn-01.wrangler.toml</code></pre>
   <section id="o2o">
     <div class="sec-head">
       <div class="sec-num">Section 04 — Critical Shopify Step: Cloudflare O2O (Grey → Orange Cloud)</div>
-      <h2>How to Enable Cloudflare Proxy on the Other 40 BioNova Shopify Stores Safely</h2>
-      <p class="sec-desc">Live DNS proved <strong>40 of 41 BioNova stores are currently Grey-Clouded</strong> (<code>A → 23.227.38.65</code>). A Cloudflare Worker <strong>cannot run on a Grey-Clouded record</strong>. Only <code>bionovaflorida.com</code> is already Orange-Clouded (<code>172.64.80.1</code>) and serving Shopify HTTP 200 cleanly — use its Cloudflare zone settings as your exact reference template.</p>
+      <h2>Live-Verified O2O Blueprint (<code>bionovaflorida.com</code> vs <code>bionovamiami.com</code>)</h2>
+      <p class="sec-desc">Live DNS + TLS + HTTP inspection (2026-12-07) proved <strong><code>bionovaflorida.com</code> is already running Cloudflare O2O cleanly on your BioNova Shopify plan</strong> (<code>A=172.64.80.1</code>, <code>AAAA=2606:4700:130:...</code>, Let's Encrypt <strong>TLSv1.3</strong>, <code>200 OK</code>, <code>Server: cloudflare</code>, <code>X-Powered-By: Shopify</code>). The other 40 BioNova stores are currently Grey-Clouded (<code>23.227.38.65</code>) and need the exact O2O flip below.</p>
     </div>
+    <div class="card" style="margin-bottom:14px"><div class="table-wrap"><table>
+      <thead><tr><th>Live Signal (Verified 2026-12-07)</th><th><code>bionovaflorida.com</code> (Orange O2O — WORKING)</th><th><code>bionovamiami.com</code> (Grey — Needs O2O Flip)</th></tr></thead>
+      <tbody>
+        <tr><td>Apex <code>A</code> / <code>AAAA</code></td><td class="mono">172.64.80.1 + 2606:4700:130:436c:6f75:6466:6c61:7265</td><td class="mono">23.227.38.65 (no AAAA)</td></tr>
+        <tr><td><code>www</code> Record</td><td class="mono">Proxied (172.64.80.1)</td><td class="mono">CNAME shops.myshopify.com (Grey)</td></tr>
+        <tr><td>TLS / Cert / CAA</td><td>Let's Encrypt <strong>TLSv1.3</strong> (valid thru Feb 1 2027), no CAA lock</td><td>Let's Encrypt <strong>TLSv1.3</strong> (valid thru Feb 15 2027), no CAA lock</td></tr>
+        <tr><td>HTTP Headers</td><td class="mono">200 OK · server=cloudflare · x-powered-by=Shopify · h3</td><td class="mono">200 OK · server=cloudflare · x-powered-by=Shopify · h3</td></tr>
+      </tbody>
+    </table></div></div>
     <div class="grid-2">
       <div class="card">
         <h3>Exact Grey → Orange Cloud Checklist (Test on <code>bionovamiami.com</code> First)</h3>
         <ol style="padding-left:20px;margin:8px 0;font-size:.87rem">
-          <li>Open <code>bionovaflorida.com</code> in CF account <code>cf-bn-01</code> and verify its exact <strong>DNS</strong> (Proxied A/CNAME to <code>shops.myshopify.com</code>) and <strong>SSL/TLS mode</strong> (<code>Full (strict)</code>, Universal SSL active).</li>
-          <li>In CF account <code>cf-bn-04</code>, open <code>bionovamiami.com</code> → confirm SSL/TLS encryption mode is <strong>Full (strict)</strong> <em>before</em> flipping the cloud icon (Flexible SSL causes infinite redirect loops on Shopify!).</li>
-          <li>Ensure the apex/www DNS records point to Shopify (<code>shops.myshopify.com</code> CNAME flattening on Cloudflare) and toggle Proxy status from <strong>DNS Only (Grey) → Proxied (Orange)</strong>.</li>
-          <li>Within 60 seconds, verify: (a) <code>curl -I https://bionovamiami.com/</code> returns <code>200</code> + <code>server: cloudflare</code>, (b) Shopify Admin → Settings → Domains still shows <strong>Connected</strong>, (c) Add-to-Cart, Checkout, Deep2K, and Review Desk all fire cleanly.</li>
-          <li>Hold 24–48h on Wave 1 (<code>bionovamiami.com</code>), then roll out Wave 2 (1 store per remaining CF account: Atlanta, Boston, Albuquerque), then Wave 3 in batches of 5.</li>
+          <li>In CF account <code>cf-bn-04</code>, open <code>bionovamiami.com</code> → confirm <strong>SSL/TLS → Overview</strong> is <strong>Full (strict)</strong> <em>before</em> flipping the cloud icon (Flexible SSL causes infinite redirect loops on Shopify!).</li>
+          <li>Set apex <code>@</code> to <code>CNAME → shops.myshopify.com</code> (Cloudflare flattens apex CNAME automatically) and <code>www</code> to <code>CNAME → shops.myshopify.com</code>, both toggled to <strong>Proxied (Orange Cloud)</strong>.</li>
+          <li>Verify with <code>node scripts/method-b/o2o-audit.mjs</code> inside <code>222-TOD</code>: <code>bionovamiami.com</code> flips from <code>grey_shopify</code> → <code>orange_o2o</code>, HTTP 200 + Shopify Admin Domains still says <strong>Connected</strong>, Checkout + Deep2K + Review Desk all work.</li>
+          <li>Hold 24–48h on Wave 1 (<code>bionovamiami.com</code>), then roll out Wave 2 (Atlanta, Boston, Albuquerque — 1 per CF account), then Wave 3 in batches of 5.</li>
         </ol>
       </div>
       <div class="card">
-        <h3>Instant Zero-Risk Rollback (Under 10 Seconds)</h3>
-        <p class="sec-desc" style="margin-bottom:10px">Because Method B never modifies Shopify themes, Liquid files, or checkout code, rolling back any store takes one click or command:</p>
-        <div class="callout ok"><strong>Rollback Option 1 (Disable Blog Routes Only):</strong> In Cloudflare Dashboard → Workers Routes → delete the 5 routes for that domain (or comment them in <code>wrangler.toml</code> and re-deploy). Storefront never blinks.</div>
-        <div class="callout warn"><strong>Rollback Option 2 (O2O Issue on a Newly Flipped Store):</strong> Flip the DNS cloud icon back from Orange → Grey (<code>A → 23.227.38.65</code>, <code>CNAME www → shops.myshopify.com</code>). Recovers in &lt;60 seconds.</div>
-        <div class="callout"><strong>Why Narrow Routes Matter:</strong> Even while active, <code>/cart</code>, <code>/checkouts/*</code>, <code>/account/*</code>, <code>/admin/*</code>, <code>/cdn/*</code>, and <code>/apps/*</code> are <strong>never matched by the Cloudflare route list</strong> AND double-guarded by <code>shouldBypass()</code> at line 1 of the Worker.</div>
+        <h3>Owner Hard Rules Locked In <code>222-TOD</code> (2026-12-07)</h3>
+        <div class="callout ok"><strong>1. Highest-SEO City-Only Content (Zero Overlap):</strong> <code>src/seo-city/uniqueness-guard.js</code> blocks <code>--live</code> KV uploads if any two BioNova stores share a query, miss their city anchor, or exceed 0.55 4-gram Jaccard copy similarity.</div>
+        <div class="callout ok"><strong>2. Strictly Same-Domain Internal Links Only:</strong> Zero cross-site linking between sibling BioNova stores — enforced automatically in both <code>generate.js</code> and <code>sync-to-kv.mjs</code>.</div>
+        <div class="callout ok"><strong>3. ONE NetGrid Client (<code>BioNova</code>) for All 41 Stores:</strong> Shared DataForSEO keyword pool + city-cluster query ownership prevents cannibalization across cities.</div>
+        <div class="callout warn"><strong>Instant Rollback (&lt;60s):</strong> Remove the 5 Worker routes in CF Dashboard (or flip Orange → Grey <code>23.227.38.65</code>). Zero Shopify theme files were ever touched.</div>
       </div>
     </div>
   </section>
