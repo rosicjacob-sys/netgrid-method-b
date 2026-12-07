@@ -43,42 +43,42 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 })();
 
 const DEV_CHECKLIST = [
-  { sec: "Phase 0 — Pre-Flight & Repo Setup", items: [
-    "Clone rosicjacob-sys/netgrid-method-b to a LOCAL disk (never run npm/wrangler on SMB /Volumes)",
-    "Run npm test and confirm 17/17 PASS before touching any store",
+  { sec: "Phase 0 — Pre-Flight & 222-TOD Setup", items: [
+    "Clone rosicjacob-sys/222-TOD to a LOCAL disk (never run npm/wrangler on SMB /Volumes)",
+    "Run Gate Z21: node --test test/unit/g34-method-b-netgrid.test.mjs (PASS) + node scripts/method-b/o2o-audit.mjs",
     "Copy active MARKETING_API_KEY from NetGrid /integrations (do NOT rotate — Deep2K shares it)",
-    "Confirm BioNova client grouping with owner (1 BioNova client vs 41 clients)",
-    "Verify live domain spelling bionovamilwuakee.com (confirmed live DNS) in onboarding CSV",
+    "Confirm owner's 3 locked rules: 1 BioNova NetGrid client, strictly same-domain links ONLY, zero city/query overlap",
+    "Verify live domain spelling bionovamilwuakee.com (confirmed live DNS) and 41 distinct city anchors in CSV",
   ]},
-  { sec: "Phase 1 — NetGrid Onboarding (BioNova 41 Stores)", items: [
-    "Fill verified street addresses into fleet/bionova-netgrid-onboarding.csv",
-    "Dry-run: npx tsx src/lib/db/import-store-shells.ts bionova-netgrid-onboarding.csv (0 refused)",
-    "Apply: npx tsx src/lib/db/import-store-shells.ts bionova-netgrid-onboarding.csv --apply",
+  { sec: "Phase 1 — NetGrid Onboarding (BioNova 41 Stores · 1 Client)", items: [
+    "Fill verified street addresses into 222-TOD/fleet/bionova/bionova-netgrid-onboarding.csv",
+    "Dry-run: npx tsx src/lib/db/import-store-shells.ts ../222-TOD/fleet/bionova/bionova-netgrid-onboarding.csv (0 refused)",
+    "Apply: npx tsx src/lib/db/import-store-shells.ts ../222-TOD/fleet/bionova/bionova-netgrid-onboarding.csv --apply",
     "Verify style_profiles assigned (min_hamming_at_assign >= 5.0) across all 41 stores",
     "Populate site_profiles (neighborhood, 3+ city facts, does_not compliance lines) + orgByline",
-    "Run DataForSEO keyword scrape + Mine SERP gaps on BioNova client; verify sibling-staggered postingDays",
+    "Run DataForSEO keyword scrape + Mine SERP gaps on the BioNova client; verify sibling-staggered postingDays",
   ]},
   { sec: "Phase 2 — Canary #1: bionovaflorida.com (Already Orange-Clouded)", items: [
     "Log into CF Account cf-bn-01 (kip.ns.cloudflare.com + novalee.ns.cloudflare.com)",
-    "Create isolated KV namespace (wrangler kv namespace create GUIDES_KV) and paste ID into cf-bn-01.wrangler.toml",
-    "Export NetGrid posts via export-netgrid-posts.sql and run sync-to-kv.mjs --domain bionovaflorida.com (dry-run then --live)",
-    "Deploy Worker: npx wrangler deploy -c fleet/wrangler/cf-bn-01.wrangler.toml",
-    "Run 10-point live smoke test: node scripts/verify-store-edge.mjs --domain bionovaflorida.com (10/10 PASS)",
+    "Create isolated KV namespace (wrangler kv namespace create GUIDES_KV) and paste ID into fleet/bionova/wrangler/cf-bn-01.wrangler.toml",
+    "Export NetGrid posts via scripts/method-b/export-netgrid-posts.sql and run scripts/method-b/sync-to-kv.mjs --fleet fleet/bionova/bionova-41-fleet.json --source-json out/bionova-posts.json --domain bionovaflorida.com (dry-run then --live)",
+    "Deploy Worker: npx wrangler deploy -c fleet/bionova/wrangler/cf-bn-01.wrangler.toml",
+    "Run 10-point live smoke test: node scripts/method-b/verify-store-edge.mjs --domain bionovaflorida.com (10/10 PASS)",
     "Manually verify Shopify homepage, add-to-cart, and checkout on bionovaflorida.com",
   ]},
   { sec: "Phase 3 — Canary #2: O2O Grey→Orange Flip on bionovamiami.com", items: [
-    "Inspect bionovaflorida.com DNS + SSL/TLS mode (Full Strict) in cf-bn-01 as the O2O reference",
-    "Switch bionovamiami.com (cf-bn-04) DNS from Grey Cloud (23.227.38.65) to Proxied Orange Cloud",
+    "Match bionovaflorida.com O2O blueprint: SSL/TLS = Full (strict) FIRST, then CNAME @ & www → shops.myshopify.com (Proxied Orange)",
+    "Run node scripts/method-b/o2o-audit.mjs and confirm bionovamiami.com flips grey_shopify → orange_o2o",
     "Confirm HTTPS 200, valid SSL cert, Shopify Admin Domains still Connected, Checkout + Deep2K + Review Desk OK",
-    "Deploy cf-bn-04 Worker for bionovamiami.com routes first and run verify-store-edge.mjs (10/10 PASS)",
+    "Deploy cf-bn-04 Worker for bionovamiami.com routes first and run scripts/method-b/verify-store-edge.mjs (10/10 PASS)",
     "Monitor 24–48h for zero SSL/525/429 regressions before flipping remaining 39 stores",
   ]},
   { sec: "Phase 4 — Full BioNova 41-Store Rollout & 300-Store Scaling", items: [
     "Deploy isolated Workers + KV namespaces for cf-bn-02 (12), cf-bn-03 (10), cf-bn-04 (10), cf-bn-05 (8)",
-    "Flip remaining BioNova zones to Orange Cloud in batches of 5, running verify-store-edge.mjs on each",
+    "Flip remaining BioNova zones to Orange Cloud in batches of 5, running scripts/method-b/verify-store-edge.mjs on each",
     "Submit https://<domain>/sitemap-guides.xml in Google Search Console for all 41 stores",
-    "Schedule hourly sync-to-kv.mjs --live per CF account to publish new NetGrid posts automatically",
-    "Replicate fleet JSON + wrangler generator for Lexar (39+), OldPC/CA, Elyx (~300 stores total)",
+    "Schedule hourly scripts/method-b/sync-all-accounts.mjs --live (enforces brand-wide uniqueness across all 5 CF accounts)",
+    "Replicate fleet JSON + generate-fleet-configs.mjs for Lexar (39+), OldPC/CA, Elyx (~300 stores total)",
   ]},
 ];
 (function initChecklist() {

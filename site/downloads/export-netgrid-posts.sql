@@ -1,9 +1,10 @@
 -- MB-05: Read-only SQL export from NetGrid's Neon Postgres database.
 -- Pulls every ready/published article for a brand or fleet into JSON rows that
--- `scripts/sync-to-kv.mjs --source-json` consumes directly — ZERO NetGrid code changes required!
+-- `scripts/method-b/sync-to-kv.mjs --source-json` consumes directly — ZERO NetGrid code changes required!
 --
 -- Usage (read-only psql against NetGrid DATABASE_URL):
---   psql "$NETGRID_DATABASE_URL" -t -A -f scripts/export-netgrid-posts.sql > bionova-posts.json
+--   psql "$NETGRID_DATABASE_URL" -t -A -f scripts/method-b/export-netgrid-posts.sql > out/bionova-posts.json
+--   (Optional: uncomment `AND lower(c.name) = 'bionova'` below to export a single client only.)
 --
 -- Column-verified against rosicjacob-sys/netgrid-1 src/lib/db/schema.ts (commit 05a4d16):
 --   blogs:           id, client_id, domain, brand_name, city, region, country_code, org_byline, status

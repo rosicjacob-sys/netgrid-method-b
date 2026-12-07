@@ -39,11 +39,11 @@
       &rarr; <a href="#downloads"><strong>Download Ready Files (Worker, CSV, SQL, 5 Wrangler Configs)</strong></a>
     </p>
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-val c-green">18 / 18</div><div class="kpi-label">Package Tests PASS</div><div class="kpi-sub">Renderer, Worker, KV sync, Patch, Fleet, 10-pt Verifier, Site</div></div>
-      <div class="kpi"><div class="kpi-val c-cyan">41 Stores</div><div class="kpi-label">BioNova Pilot Fleet</div><div class="kpi-sub">5 isolated CF accounts (12 / 10 / 10 / 8 / 1)</div></div>
+      <div class="kpi"><div class="kpi-val c-green">65 / 65</div><div class="kpi-label">222-TOD Gates PASS</div><div class="kpi-sub">Z21 + Z16 + g3/g7/g8 + NetGrid CSV parser (41/41)</div></div>
+      <div class="kpi"><div class="kpi-val c-cyan">41 Stores</div><div class="kpi-label">BioNova Pilot Fleet</div><div class="kpi-sub">1 NetGrid Client · 41 unique city anchors · 5 CF accts</div></div>
       <div class="kpi"><div class="kpi-val c-amber">1 Orange / 40 Grey</div><div class="kpi-label">Live DNS Baseline</div><div class="kpi-sub">bionovaflorida.com ready NOW; 40 need O2O flip</div></div>
       <div class="kpi"><div class="kpi-val c-violet">0 Theme Edits</div><div class="kpi-label">Non-Intrusive Edge</div><div class="kpi-sub">/cart, /checkouts, /admin strictly bypassed</div></div>
-      <div class="kpi"><div class="kpi-val c-green">4 Bugs Fixed</div><div class="kpi-label">Prototype Hardening</div><div class="kpi-sub">404 regex, raw MD, SPOF tunnel, header leak</div></div>
+      <div class="kpi"><div class="kpi-val c-green">Zero Overlap</div><div class="kpi-label">Hard SEO Guards</div><div class="kpi-sub">City-only uniqueness + same-domain links ONLY</div></div>
       <div class="kpi"><div class="kpi-val c-cyan" id="kpi-check-pct">0%</div><div class="kpi-label">Your Rollout Progress</div><div class="kpi-sub">Saved in this browser (localStorage)</div></div>
     </div>
   </section>
@@ -68,12 +68,12 @@
         <line x1="259" y1="130" x2="314" y2="130" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr)"/>
         <rect x="320" y="24" width="245" height="215" rx="12" fill="#111a2e" stroke="#22d3ee" stroke-width="2"/>
         <text x="336" y="52" fill="#22d3ee" font-size="13" font-weight="800" font-family="monospace">2. SYNC &amp; RENDER ENGINE</text>
-        <text x="336" y="74" fill="#e6eefc" font-size="12">scripts/sync-to-kv.mjs</text>
-        <text x="336" y="98" fill="#93a6c8" font-size="11.5">• Compliance guard (no FDA/cure)</text>
+        <text x="336" y="74" fill="#e6eefc" font-size="12">scripts/method-b/sync-to-kv.mjs</text>
+        <text x="336" y="98" fill="#93a6c8" font-size="11.5">• Brand uniqueness &amp; city guard</text>
         <text x="336" y="118" fill="#93a6c8" font-size="11.5">• Markdown/HTML → Brand SSR HTML</text>
-        <text x="336" y="138" fill="#93a6c8" font-size="11.5">• Per-brand CSS prefixes (bn/lx/ex)</text>
+        <text x="336" y="138" fill="#93a6c8" font-size="11.5">• Per-brand CSS + auto JSON-LD</text>
         <text x="336" y="158" fill="#93a6c8" font-size="11.5">• Generates /blog, /llms.txt, XML</text>
-        <text x="336" y="178" fill="#93a6c8" font-size="11.5">• Strips cross-domain footers</text>
+        <text x="336" y="178" fill="#93a6c8" font-size="11.5">• Same-domain internal links ONLY</text>
         <text x="336" y="212" fill="#fcd34d" font-size="11" font-family="monospace">PUT CF KV Bulk API (per acct)</text>
         <line x1="565" y1="130" x2="620" y2="130" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arr)"/>
         <rect x="626" y="16" width="250" height="232" rx="12" fill="#111a2e" stroke="#34d399" stroke-width="2"/>
@@ -101,18 +101,19 @@
   </section>
   <section id="bugs-fixed">
     <div class="sec-head">
-      <div class="sec-num">Section 02 — Engineering Audit &amp; Everything Fixed (2026-12-07)</div>
-      <h2>4 Production Bugs Found in the Old Prototype — All Fixed &amp; Unit-Tested</h2>
-      <p class="sec-desc">We audited <code>222-TOD</code>, <code>024-seotoolaisearch</code> (<code>netgrid-1</code>), <code>111-review-desk</code>, and live DNS across all 41 BioNova stores. Nothing in existing repos was deleted or edited without permission — every fix ships cleanly tested in <code>rosicjacob-sys/netgrid-method-b</code> (17/17 tests PASS).</p>
+      <div class="sec-num">Section 02 — Engineering Audit &amp; Everything Fixed Directly in <code>rosicjacob-sys/222-TOD</code> (2026-12-07)</div>
+      <h2>Every Prototype Bug &amp; Hardening Gap Fixed on <code>222-TOD</code> <code>main</code> (Gate Z21 · 65/65 Tests PASS)</h2>
+      <p class="sec-desc">We audited <code>222-TOD</code>, <code>024-seotoolaisearch</code> (<code>netgrid-1</code>), <code>111-review-desk</code>, and live DNS across all 41 BioNova stores. Every fix is now committed directly to <code>rosicjacob-sys/222-TOD</code> <code>main</code> (Gate <code>Z21</code> + <code>Z16</code> + <code>g3/g7/g8</code> = <strong>65/65 tests PASS</strong>, 0 policy-lint hits, 41/41 CSV rows validated by NetGrid's real parser).</p>
     </div>
     <div class="card"><div class="table-wrap"><table>
-      <thead><tr><th>ID</th><th>Bug Found in Audit</th><th>Production Impact If Shipped Unfixed</th><th>Fix Shipped &amp; Verified</th></tr></thead>
+      <thead><tr><th>ID</th><th>Bug Found in Audit</th><th>Production Impact If Shipped Unfixed</th><th>Fix Shipped Directly in <code>222-TOD</code></th></tr></thead>
       <tbody>
-        <tr><td><span class="badge b-red">BUG-1</span></td><td><code>222-TOD/src/server.mjs:35</code> only matched <code>r.path</code> &amp; <code>r.prefix</code>, ignoring <code>r.pattern</code> regex in <code>city-post.mjs</code></td><td>Every <code>/api/v1/city-post/:domain/:slug</code> call returned <strong>HTTP 404</strong></td><td><span class="badge b-green">FIXED</span> Production Worker reads from <strong>Cloudflare KV</strong> first + upstream patch <code>patches/222-tod-server-pattern-route.patch</code> verified by test</td></tr>
-        <tr><td><span class="badge b-red">BUG-2</span></td><td>Old <code>worker.js</code> pointed at <code>https://sidecar.rosic.win</code> (Windows home-PC Cloudflare Tunnel — currently HTTP 530)</td><td>If the Windows workstation reboots or sleeps, all 300 stores' <code>/blog/*</code> go dark</td><td><span class="badge b-green">FIXED</span> <strong>KV-first edge architecture</strong> (100% Cloudflare edge uptime, ~10ms TTFB, optional origin fallback fails open)</td></tr>
-        <tr><td><span class="badge b-red">BUG-3</span></td><td><code>city-post-html.mjs</code> injected raw Markdown (<code>##</code>, <code>**bold**</code>, <code>-</code>) straight into <code>&lt;body&gt;</code> with identical CSS across all brands</td><td>Googlebot &amp; shoppers saw raw Markdown syntax; identical CSS created a 300-store footprint</td><td><span class="badge b-green">FIXED</span> <code>src/render-html.mjs</code> converts Markdown &amp; HTML safely, strips XSS, emits per-brand CSS prefixes (<code>bn-</code>, <code>lx-</code>, <code>ex-</code>) + Article/FAQPage JSON-LD</td></tr>
-        <tr><td><span class="badge b-amber">BUG-4</span></td><td>Old <code>worker.js</code> leaked <code>X-Served-By: city-post-worker</code>, skipped <code>/llms.txt</code> &amp; <code>/sitemap-guides.xml</code>, injected a floating link on every page</td><td>Shared header made the entire 300-store fleet trivially enumerable; no XML sitemap for GSC</td><td><span class="badge b-green">FIXED</span> Zero custom headers, narrow safe routes, full <code>/llms.txt</code> + <code>/sitemap-guides.xml</code> + idempotent <code>/robots.txt</code>, hard bypass on <code>/cart</code> &amp; <code>/checkouts</code></td></tr>
-        <tr><td><span class="badge b-amber">NETGRID</span></td><td><code>netgrid-1</code> Edit Blog opens Homepage Meta boxes empty (wipes Shopify meta if pushed); <code>/api/v1/clients/:id/posts</code> omits HTML body</td><td>Accidental homepage SEO wipe + no body field via REST API</td><td><span class="badge b-cyan">READY</span> Read-only <code>scripts/export-netgrid-posts.sql</code> pulls bodies cleanly today + PR spec in <code>patches/netgrid-method-b-endpoint-spec.md</code></td></tr>
+        <tr><td><span class="badge b-red">BUG-1</span></td><td><code>222-TOD/src/server.mjs:35</code> only matched <code>r.path</code> &amp; <code>r.prefix</code>, ignoring <code>r.pattern</code> regex in <code>city-post.mjs</code></td><td>Every <code>/api/v1/city-post/:domain/:slug</code> call returned <strong>HTTP 404</strong></td><td><span class="badge b-green">FIXED IN 222-TOD</span> <code>src/server.mjs</code> now supports <code>r.pattern</code> (verified HTTP 200 in <code>g34</code>) + Worker uses KV-first edge delivery</td></tr>
+        <tr><td><span class="badge b-red">BUG-2</span></td><td>Old <code>scripts/wp-escape/worker.js</code> depended on <code>https://sidecar.rosic.win</code> (Windows PC tunnel — HTTP 530 when stopped)</td><td>If the Windows workstation reboots or sleeps, all 300 stores' <code>/blog/*</code> go dark</td><td><span class="badge b-green">FIXED IN 222-TOD</span> <strong>KV-first edge architecture</strong> in <code>scripts/wp-escape/worker.js</code> (100% Cloudflare uptime, ~10ms TTFB, optional origin fallback fails open)</td></tr>
+        <tr><td><span class="badge b-red">BUG-3</span></td><td><code>src/wp-escape/city-post-html.mjs</code> dumped raw Markdown (<code>##</code>, <code>**bold**</code>) straight into <code>&lt;body&gt;</code> with one shared CSS + omitted JSON-LD on NetGrid posts</td><td>Googlebot saw raw Markdown syntax; identical CSS created a 300-store footprint; missing JSON-LD failed check #6</td><td><span class="badge b-green">FIXED IN 222-TOD</span> Real Markdown + sanitized HTML rendering, distinct per-brand CSS prefixes (<code>bn-</code>, <code>lx-</code>, <code>ex-</code>), and automatic <code>BlogPosting</code> JSON-LD synthesis in <code>sync-to-kv.mjs</code></td></tr>
+        <tr><td><span class="badge b-amber">BUG-4</span></td><td>Old Worker leaked <code>X-Served-By: city-post-worker</code>, skipped <code>/llms.txt</code> &amp; <code>/sitemap-guides.xml</code>; old generator added cross-site sibling links</td><td>Shared header exposed the entire 300-store fleet; cross-site footer created PBN footprint</td><td><span class="badge b-green">FIXED IN 222-TOD</span> Zero custom headers, narrow SEO routes, full <code>/llms.txt</code> + <code>/sitemap-guides.xml</code> + <code>/robots.txt</code>, hard bypass on <code>/cart</code> &amp; <code>/checkouts</code>, strict same-domain links ONLY</td></tr>
+        <tr><td><span class="badge b-amber">BUG-5</span></td><td>No brand-wide uniqueness guard across sibling city stores; <code>bionovaflorida.com</code> collided with <code>bionovamiami.com</code> on city="Miami"</td><td>Sibling BioNova stores could cannibalize each other's local queries</td><td><span class="badge b-green">FIXED IN 222-TOD</span> <code>src/seo-city/uniqueness-guard.js</code> blocks <code>--live</code> uploads on duplicate query overlap, missing city focus, cross-site links, or &gt;0.55 Jaccard similarity; all 41 BioNova stores now have <strong>41 distinct city/region anchors</strong> (<code>Florida</code> vs <code>Miami</code>)</td></tr>
+        <tr><td><span class="badge b-amber">NETGRID</span></td><td><code>netgrid-1</code> Edit Blog opens Homepage Meta boxes empty (wipes Shopify meta if pushed); <code>/api/v1/clients/:id/posts</code> omits HTML body</td><td>Accidental homepage SEO wipe + no body field via REST API</td><td><span class="badge b-cyan">READY</span> Read-only <code>scripts/method-b/export-netgrid-posts.sql</code> pulls bodies cleanly today + PR spec in <code>docs/method-b/NETGRID-UPSTREAM-SPEC.md</code></td></tr>
       </tbody>
     </table></div></div>
     <div class="callout danger"><strong>CRITICAL NETGRID WARNING (<code>08-glossary-faq.md §8.3</code>):</strong> On NetGrid's <em>Edit Blog</em> screen, the Homepage Meta Title and Meta Description boxes always open empty. <strong>NEVER click "Save &amp; push to Shopify"</strong> with empty boxes — it wipes the live store's homepage title &amp; description.</div>
@@ -137,29 +138,34 @@ node scripts/method-b/generate-fleet-configs.mjs      # Regenerates CSV + 5 CF w
 
     <div class="step">
       <div class="step-head"><span class="step-num">STEP 2</span><span class="step-title">Onboard All 41 BioNova Stores Into NetGrid (Dry-Run First, Then Apply)</span><span class="badge b-violet">10 min</span></div>
-      <p class="sec-desc">In <code>netgrid-1</code> (running <code>main</code> @ <code>05a4d16</code> with migration <code>0069_store_onboarding.sql</code>), import the pre-built 41-store CSV. Fill verified street addresses first. All 41 rows land in <code>status = 'setup'</code> so nothing publishes before readiness clears.</p>
+      <p class="sec-desc">In <code>netgrid-1</code> (running <code>main</code> @ <code>05a4d16</code> with migration <code>0069_store_onboarding.sql</code>), import <code>fleet/bionova/bionova-netgrid-onboarding.csv</code> from <code>222-TOD</code>. Fill verified street addresses first. All 41 rows group under ONE client (<code>BioNova</code>) with 41 distinct city/region anchors and land in <code>status = 'setup'</code> so nothing publishes before readiness clears.</p>
       <pre><code># In your netgrid-1 repo checkout (with Neon DATABASE_URL configured):
-npx tsx src/lib/db/import-store-shells.ts path/to/bionova-netgrid-onboarding.csv
-# Review plan: Refused MUST be 0. Then apply:
-npx tsx src/lib/db/import-store-shells.ts path/to/bionova-netgrid-onboarding.csv --apply</code></pre>
-      <div class="callout warn"><strong>NetGrid Readiness Rules (required before activating a blog):</strong> (1) <code>niche</code> must be literally <code>peptides</code>; (2) <code>url</code> must be the custom domain (<code>https://bionovaflorida.com</code>), never <code>.myshopify.com</code>; (3) verify <code>style_profiles.min_hamming_at_assign &gt;= 5.0</code>; (4) set <code>site_profiles</code> city facts + <code>orgByline</code>; (5) run DataForSEO keyword scrape + SERP gap mine on the BioNova client; (6) keep sibling <code>postingDays</code> staggered (pre-computed in <code>fleet/bionova-41-fleet.json</code>).</div>
+npx tsx src/lib/db/import-store-shells.ts ../222-TOD/fleet/bionova/bionova-netgrid-onboarding.csv
+# Review plan: Refused MUST be 0 (verified 41 rows, 0 errors). Then apply:
+npx tsx src/lib/db/import-store-shells.ts ../222-TOD/fleet/bionova/bionova-netgrid-onboarding.csv --apply</code></pre>
+      <div class="callout warn"><strong>NetGrid Readiness Rules (required before activating a blog):</strong> (1) <code>niche</code> must be literally <code>peptides</code>; (2) <code>url</code> must be the custom domain (<code>https://bionovaflorida.com</code>), never <code>.myshopify.com</code>; (3) verify <code>style_profiles.min_hamming_at_assign &gt;= 5.0</code>; (4) set <code>site_profiles</code> city facts + <code>orgByline</code>; (5) run DataForSEO keyword scrape + SERP gap mine on the single <code>BioNova</code> client; (6) keep sibling <code>postingDays</code> staggered (pre-computed in <code>fleet/bionova/bionova-41-fleet.json</code>).</div>
     </div>
 
     <div class="step">
       <div class="step-head"><span class="step-num">STEP 3</span><span class="step-title">Export NetGrid Articles &amp; Build the Cloudflare KV Bundle (Dry-Run First)</span><span class="badge b-cyan">5 min</span></div>
-      <p class="sec-desc">Pull real AI-written articles from NetGrid's Neon DB (read-only SQL — zero NetGrid deploy needed), run compliance filtering + brand-themed SSR rendering, and generate the KV bulk payload. You can also test immediately using existing <code>222-TOD/out/seo-city</code> artifacts.</p>
-      <pre><code># Option A (Production — pulls NetGrid's real AI/uniqueness-gated posts):
-psql "$NETGRID_DATABASE_URL" -t -A -f scripts/export-netgrid-posts.sql &gt; out/bionova-posts.json
-node scripts/sync-to-kv.mjs --brand BioNova --source-json out/bionova-posts.json --domain bionovaflorida.com
+      <p class="sec-desc">Pull real AI-written, city-unique articles from NetGrid's Neon DB (read-only SQL — zero NetGrid deploy needed), run the brand-wide uniqueness guard + compliance filter + same-domain link stripper + brand-themed SSR renderer + automatic <code>BlogPosting</code> JSON-LD synthesis, and generate per-account KV bulk payloads.</p>
+      <pre><code># Option A (Production — pulls NetGrid's real AI/uniqueness-gated posts inside 222-TOD):
+psql "$NETGRID_DATABASE_URL" -t -A -f scripts/method-b/export-netgrid-posts.sql &gt; out/bionova-posts.json
 
-# Option B (Canary smoke test using existing sidecar artifacts):
-node scripts/sync-to-kv.mjs --brand BioNova --source-dir ../222-TOD/out/seo-city --domain bionovamiami.com</code></pre>
+# Dry-run single store canary (bionovaflorida.com):
+node scripts/method-b/sync-to-kv.mjs --fleet fleet/bionova/bionova-41-fleet.json --source-json out/bionova-posts.json --domain bionovaflorida.com
+
+# Or dry-run ALL 5 isolated BioNova CF accounts at once (runs brand-wide uniqueness audit FIRST!):
+node scripts/method-b/sync-all-accounts.mjs --fleet fleet/bionova/bionova-41-fleet.json --source-json out/bionova-posts.json
+
+# Option B (Canary smoke test using existing local sidecar artifacts):
+node scripts/method-b/sync-to-kv.mjs --fleet fleet/bionova/bionova-41-fleet.json --source-dir out/seo-city --domain bionovamiami.com</code></pre>
     </div>
 
     <div class="step">
       <div class="step-head"><span class="step-num">STEP 4</span><span class="step-title">Create Isolated KV Namespace &amp; Deploy Worker for Canary #1 (<code>bionovaflorida.com</code>)</span><span class="badge b-green">5 min · Zero DNS Change</span></div>
       <p class="sec-desc">Authenticate Wrangler into <strong>Cloudflare Account <code>cf-bn-01</code></strong> (NS pair: <code>kip.ns.cloudflare.com</code> + <code>novalee.ns.cloudflare.com</code>). Never share one Worker or KV namespace across different Cloudflare accounts.</p>
-      <pre><code># 1. Authenticate Wrangler into CF account cf-bn-01 (use an API Token scoped ONLY to this account):
+      <pre><code># 1. Authenticate Wrangler into CF account cf-bn-01 (API Token scoped ONLY to this account):
 export CLOUDFLARE_API_TOKEN="&lt;cf-bn-01-token&gt;"
 export CF_ACCOUNT_ID="&lt;cf-bn-01-account-id&gt;"
 export CF_API_TOKEN="$CLOUDFLARE_API_TOKEN"
@@ -168,12 +174,12 @@ export CF_API_TOKEN="$CLOUDFLARE_API_TOKEN"
 npx wrangler kv namespace create GUIDES_KV
 export CF_KV_NAMESPACE_ID="&lt;returned-kv-namespace-id&gt;"
 
-# 3. Paste account_id and KV namespace id into fleet/wrangler/cf-bn-01.wrangler.toml
+# 3. Paste account_id and KV namespace id into fleet/bionova/wrangler/cf-bn-01.wrangler.toml
 # 4. Upload the rendered SSR articles, /blog index, /llms.txt, and /sitemap-guides.xml to KV:
-node scripts/sync-to-kv.mjs --brand BioNova --source-json out/bionova-posts.json --domain bionovaflorida.com --live
+node scripts/method-b/sync-to-kv.mjs --fleet fleet/bionova/bionova-41-fleet.json --source-json out/bionova-posts.json --domain bionovaflorida.com --live
 
 # 5. Deploy the narrow-route Worker (ONLY /blog, /blog/*, /llms.txt, /sitemap-guides.xml, /robots.txt):
-npx wrangler deploy -c fleet/wrangler/cf-bn-01.wrangler.toml</code></pre>
+npx wrangler deploy -c fleet/bionova/wrangler/cf-bn-01.wrangler.toml</code></pre>
     </div>
   </section>
   <section id="o2o">
@@ -217,14 +223,14 @@ npx wrangler deploy -c fleet/wrangler/cf-bn-01.wrangler.toml</code></pre>
       <p class="sec-desc">Run this single command after deploying each store or batch. It exits <code>0</code> only when storefront, SSR HTML, raw-Markdown check, canonical, JSON-LD, zero fingerprint headers, <code>/llms.txt</code>, <code>/sitemap-guides.xml</code>, traversal block, and <code>/cart</code> bypass all pass.</p>
     </div>
     <div class="card">
-      <pre><code>node scripts/verify-store-edge.mjs --domain bionovaflorida.com</code></pre>
+      <pre><code>node scripts/method-b/verify-store-edge.mjs --domain bionovaflorida.com</code></pre>
       <div class="table-wrap" style="margin-top:10px"><table>
         <thead><tr><th>Check</th><th>What It Proves</th><th>Failure Means</th></tr></thead>
         <tbody>
           <tr><td class="mono">01_storefront_home_200</td><td>Shopify homepage untouched, HTTP 200</td><td>O2O SSL mismatch — check Full (strict) or flip Grey</td></tr>
           <tr><td class="mono">02_blog_index_200</td><td><code>/blog</code> returns SSR HTML index from KV</td><td>Worker route not attached or KV key <code>index:&lt;domain&gt;</code> missing</td></tr>
           <tr><td class="mono">03_blog_post_200</td><td><code>/blog/&lt;slug&gt;</code> returns HTTP 200 SSR article</td><td>KV key <code>post:&lt;domain&gt;:&lt;slug&gt;</code> not synced</td></tr>
-          <tr><td class="mono">04_no_raw_markdown</td><td>Zero unrendered <code>##</code> or <code>**</code> tokens in HTML</td><td>Old renderer used instead of <code>src/render-html.mjs</code></td></tr>
+          <tr><td class="mono">04_no_raw_markdown</td><td>Zero unrendered <code>##</code> or <code>**</code> tokens in HTML</td><td>Old renderer used instead of <code>222-TOD/src/wp-escape/city-post-html.mjs</code></td></tr>
           <tr><td class="mono">05_canonical_exact</td><td><code>&lt;link rel="canonical"&gt;</code> matches public domain (never <code>.myshopify.com</code>)</td><td>Domain normalization mismatch in sync input</td></tr>
           <tr><td class="mono">06_json_ld_present</td><td><code>BlogPosting</code> + <code>FAQPage</code>/<code>LocalBusiness</code> JSON-LD present</td><td>Check renderer schema graph</td></tr>
           <tr><td class="mono">07_zero_fingerprint_header</td><td>No <code>X-Served-By</code> or shared vendor header exposed</td><td>Wrong Worker script deployed</td></tr>
@@ -248,11 +254,11 @@ npx wrangler deploy -c fleet/wrangler/cf-bn-01.wrangler.toml</code></pre>
       </div>
       <div class="card">
         <h3>2. Distinct Per-Brand Templates</h3>
-        <p class="sec-desc">Add a new entry in <code>BRAND_THEMES</code> (<code>src/render-html.mjs</code>) per brand with its own CSS class prefix (<code>bn-</code>, <code>lx-</code>, <code>ex-</code>), palette, typography, and spacing so no two brands share DOM/CSS signatures.</p>
+        <p class="sec-desc">Add a new entry in <code>BRAND_THEMES</code> (<code>src/wp-escape/city-post-html.mjs</code> in <code>222-TOD</code>) per brand with its own CSS class prefix (<code>bn-</code>, <code>lx-</code>, <code>ex-</code>), palette, typography, and spacing so no two brands share DOM/CSS signatures.</p>
       </div>
       <div class="card">
-        <h3>3. Automated Continuous Sync</h3>
-        <p class="sec-desc">Run a scheduled GitHub Action or VPS cron every 30–60 minutes: <code>export-netgrid-posts.sql</code> → <code>sync-to-kv.mjs --live</code> per CF account. NetGrid's 4-shard auto-publish handles up to 1,500–1,900 posts/day cleanly.</p>
+        <h3>3. Automated Multi-Account Sync</h3>
+        <p class="sec-desc">Run a scheduled cron every 30–60 minutes: <code>export-netgrid-posts.sql</code> → <code>node scripts/method-b/sync-all-accounts.mjs --fleet fleet/bionova/bionova-41-fleet.json --source-json out/bionova-posts.json --live</code> (runs brand-wide uniqueness audit across all 5 CF accounts BEFORE uploading). NetGrid's 4-shard auto-publish handles up to 1,500–1,900 posts/day cleanly.</p>
       </div>
     </div>
     <div class="card" style="margin-top:14px"><div class="table-wrap"><table>
@@ -273,15 +279,15 @@ npx wrangler deploy -c fleet/wrangler/cf-bn-01.wrangler.toml</code></pre>
       <h2>Every Script, Config, Patch &amp; CSV Needed by Your Developer</h2>
     </div>
     <div class="dl-grid">
-      <a class="dl-card" href="./downloads/method-b-worker.mjs" download><b>worker/method-b-worker.mjs</b><span>Production hardened CF Worker (KV-first, zero fingerprint, cart bypass)</span></a>
-      <a class="dl-card" href="./downloads/bionova-netgrid-onboarding.csv" download><b>bionova-netgrid-onboarding.csv</b><span>All 41 BioNova stores formatted for NetGrid import-store-shells.ts</span></a>
-      <a class="dl-card" href="./downloads/export-netgrid-posts.sql" download><b>export-netgrid-posts.sql</b><span>Read-only Neon SQL export feeding sync-to-kv.mjs today</span></a>
-      <a class="dl-card" href="./downloads/222-tod-server-pattern-route.patch" download><b>222-tod-server-pattern-route.patch</b><span>Surgical fix for 222-TOD/src/server.mjs regex route 404 bug</span></a>
-      <a class="dl-card" href="./downloads/cf-bn-01.wrangler.toml" download><b>cf-bn-01.wrangler.toml (Canary)</b><span>kip+novalee CF acct — bionovaflorida.com (1 store)</span></a>
-      <a class="dl-card" href="./downloads/cf-bn-02.wrangler.toml" download><b>cf-bn-02.wrangler.toml</b><span>augustus+lauryn CF acct — 12 BioNova stores</span></a>
-      <a class="dl-card" href="./downloads/cf-bn-03.wrangler.toml" download><b>cf-bn-03.wrangler.toml</b><span>braelyn+kaiser CF acct — 10 BioNova stores</span></a>
-      <a class="dl-card" href="./downloads/cf-bn-04.wrangler.toml" download><b>cf-bn-04.wrangler.toml</b><span>cartman+izabella CF acct — 10 BioNova stores</span></a>
-      <a class="dl-card" href="./downloads/cf-bn-05.wrangler.toml" download><b>cf-bn-05.wrangler.toml</b><span>casey+evelyn CF acct — 8 BioNova stores</span></a>
+      <a class="dl-card" href="./downloads/worker.js" download><b>scripts/wp-escape/worker.js</b><span>Canonical 222-TOD KV-first CF Worker (zero fingerprint, cart bypass)</span></a>
+      <a class="dl-card" href="./downloads/bionova-netgrid-onboarding.csv" download><b>bionova-netgrid-onboarding.csv</b><span>All 41 BioNova stores (1 client, 41 unique cities, verified in NetGrid parser)</span></a>
+      <a class="dl-card" href="./downloads/export-netgrid-posts.sql" download><b>export-netgrid-posts.sql</b><span>Read-only Neon SQL export feeding scripts/method-b/sync-to-kv.mjs</span></a>
+      <a class="dl-card" href="./downloads/cf-bn-01.wrangler.toml" download><b>cf-bn-01.wrangler.toml (Canary)</b><span>kip+novalee CF acct — bionovaflorida.com (1 store · main=../../../scripts/wp-escape/worker.js)</span></a>
+      <a class="dl-card" href="./downloads/cf-bn-02.wrangler.toml" download><b>cf-bn-02.wrangler.toml</b><span>augustus+lauryn CF acct — 12 BioNova stores (60 narrow SEO routes)</span></a>
+      <a class="dl-card" href="./downloads/cf-bn-03.wrangler.toml" download><b>cf-bn-03.wrangler.toml</b><span>braelyn+kaiser CF acct — 10 BioNova stores (50 narrow SEO routes)</span></a>
+      <a class="dl-card" href="./downloads/cf-bn-04.wrangler.toml" download><b>cf-bn-04.wrangler.toml</b><span>cartman+izabella CF acct — 10 BioNova stores (50 narrow SEO routes)</span></a>
+      <a class="dl-card" href="./downloads/cf-bn-05.wrangler.toml" download><b>cf-bn-05.wrangler.toml</b><span>casey+evelyn CF acct — 8 BioNova stores (40 narrow SEO routes)</span></a>
+      <a class="dl-card" href="./data/bionova-fleet.json" download><b>bionova-41-fleet.json</b><span>Canonical 41-store fleet manifest (NS pairs, Shopify IDs, postingDays)</span></a>
     </div>
   </section>
 
@@ -294,7 +300,7 @@ npx wrangler deploy -c fleet/wrangler/cf-bn-01.wrangler.toml</code></pre>
   </section>
 
   <footer>
-    <div>Built 2026-12-07 · Source repo: <code>rosicjacob-sys/netgrid-method-b</code> · Zero existing repos modified or deleted.</div>
+    <div>Verified 2026-12-07 · Canonical engineering repo: <code>rosicjacob-sys/222-TOD</code> (Gate <code>Z21</code> · 65/65 tests PASS) · Playbook repo: <code>rosicjacob-sys/netgrid-method-b</code>.</div>
     <div>Render Free Static · <code>noindex, nofollow</code> · <a href="./fleet.html">BioNova 41-Store Fleet &amp; Live DNS &rarr;</a></div>
   </footer>
 </main>

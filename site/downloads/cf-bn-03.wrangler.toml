@@ -1,12 +1,11 @@
-# Generated for Cloudflare account cf-bn-03 (braelyn.ns.cloudflare.com+kaiser.ns.cloudflare.com)
-# Stores in this CF account: 10
-# SAFETY: Only narrow SEO routes are attached — /cart, /checkouts, /account, /admin NEVER invoke this Worker.
+# Isolated Method B Worker config for Cloudflare account cf-bn-03 (braelyn.ns.cloudflare.com+kaiser.ns.cloudflare.com)
+# Stores in this account: 10
+# SAFETY: Narrow SEO routes ONLY — /cart, /checkouts, /account, /admin NEVER invoke this Worker.
 
 name = "bn-edge-03"
-main = "../../worker/method-b-worker.mjs"
+main = "../../../scripts/wp-escape/worker.js"
 compatibility_date = "2025-11-01"
 
-# Fill in your real Cloudflare account_id and KV namespace id for THIS account only:
 # account_id = "REPLACE_WITH_CF-BN-03_ACCOUNT_ID"
 
 [[kv_namespaces]]
