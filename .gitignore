@@ -1,0 +1,7 @@
+# Generated outputs & secrets (never commit live CF tokens or DB URLs)
+.env
+.env.*
+out/kv-bundles/
+out/wrangler-live/
+node_modules/
+.DS_Store

@@ -1,0 +1,61 @@
+# Generated for Cloudflare account cf-bn-05 (casey.ns.cloudflare.com+evelyn.ns.cloudflare.com)
+# Stores in this CF account: 8
+# SAFETY: Only narrow SEO routes are attached — /cart, /checkouts, /account, /admin NEVER invoke this Worker.
+
+name = "bn-edge-05"
+main = "../../worker/method-b-worker.mjs"
+compatibility_date = "2025-11-01"
+
+# Fill in your real Cloudflare account_id and KV namespace id for THIS account only:
+# account_id = "REPLACE_WITH_CF-BN-05_ACCOUNT_ID"
+
+[[kv_namespaces]]
+binding = "GUIDES_KV"
+id = "REPLACE_WITH_CF-BN-05_KV_NAMESPACE_ID"
+
+[vars]
+AUGMENT_ROBOTS = "1"
+INJECT_FOOTER_LINK = "0"
+
+routes = [
+  { pattern = "albuquerquebionova.com/blog", zone_name = "albuquerquebionova.com" },
+  { pattern = "albuquerquebionova.com/blog/*", zone_name = "albuquerquebionova.com" },
+  { pattern = "albuquerquebionova.com/llms.txt", zone_name = "albuquerquebionova.com" },
+  { pattern = "albuquerquebionova.com/sitemap-guides.xml", zone_name = "albuquerquebionova.com" },
+  { pattern = "albuquerquebionova.com/robots.txt", zone_name = "albuquerquebionova.com" },
+  { pattern = "bionovabaltimore.com/blog", zone_name = "bionovabaltimore.com" },
+  { pattern = "bionovabaltimore.com/blog/*", zone_name = "bionovabaltimore.com" },
+  { pattern = "bionovabaltimore.com/llms.txt", zone_name = "bionovabaltimore.com" },
+  { pattern = "bionovabaltimore.com/sitemap-guides.xml", zone_name = "bionovabaltimore.com" },
+  { pattern = "bionovabaltimore.com/robots.txt", zone_name = "bionovabaltimore.com" },
+  { pattern = "bionovacolumbus.com/blog", zone_name = "bionovacolumbus.com" },
+  { pattern = "bionovacolumbus.com/blog/*", zone_name = "bionovacolumbus.com" },
+  { pattern = "bionovacolumbus.com/llms.txt", zone_name = "bionovacolumbus.com" },
+  { pattern = "bionovacolumbus.com/sitemap-guides.xml", zone_name = "bionovacolumbus.com" },
+  { pattern = "bionovacolumbus.com/robots.txt", zone_name = "bionovacolumbus.com" },
+  { pattern = "bionovaindianapolis.com/blog", zone_name = "bionovaindianapolis.com" },
+  { pattern = "bionovaindianapolis.com/blog/*", zone_name = "bionovaindianapolis.com" },
+  { pattern = "bionovaindianapolis.com/llms.txt", zone_name = "bionovaindianapolis.com" },
+  { pattern = "bionovaindianapolis.com/sitemap-guides.xml", zone_name = "bionovaindianapolis.com" },
+  { pattern = "bionovaindianapolis.com/robots.txt", zone_name = "bionovaindianapolis.com" },
+  { pattern = "bionovamemphis.com/blog", zone_name = "bionovamemphis.com" },
+  { pattern = "bionovamemphis.com/blog/*", zone_name = "bionovamemphis.com" },
+  { pattern = "bionovamemphis.com/llms.txt", zone_name = "bionovamemphis.com" },
+  { pattern = "bionovamemphis.com/sitemap-guides.xml", zone_name = "bionovamemphis.com" },
+  { pattern = "bionovamemphis.com/robots.txt", zone_name = "bionovamemphis.com" },
+  { pattern = "bionovamilwuakee.com/blog", zone_name = "bionovamilwuakee.com" },
+  { pattern = "bionovamilwuakee.com/blog/*", zone_name = "bionovamilwuakee.com" },
+  { pattern = "bionovamilwuakee.com/llms.txt", zone_name = "bionovamilwuakee.com" },
+  { pattern = "bionovamilwuakee.com/sitemap-guides.xml", zone_name = "bionovamilwuakee.com" },
+  { pattern = "bionovamilwuakee.com/robots.txt", zone_name = "bionovamilwuakee.com" },
+  { pattern = "bionovaoklahoma.com/blog", zone_name = "bionovaoklahoma.com" },
+  { pattern = "bionovaoklahoma.com/blog/*", zone_name = "bionovaoklahoma.com" },
+  { pattern = "bionovaoklahoma.com/llms.txt", zone_name = "bionovaoklahoma.com" },
+  { pattern = "bionovaoklahoma.com/sitemap-guides.xml", zone_name = "bionovaoklahoma.com" },
+  { pattern = "bionovaoklahoma.com/robots.txt", zone_name = "bionovaoklahoma.com" },
+  { pattern = "bionovaomaha.com/blog", zone_name = "bionovaomaha.com" },
+  { pattern = "bionovaomaha.com/blog/*", zone_name = "bionovaomaha.com" },
+  { pattern = "bionovaomaha.com/llms.txt", zone_name = "bionovaomaha.com" },
+  { pattern = "bionovaomaha.com/sitemap-guides.xml", zone_name = "bionovaomaha.com" },
+  { pattern = "bionovaomaha.com/robots.txt", zone_name = "bionovaomaha.com" },
+]

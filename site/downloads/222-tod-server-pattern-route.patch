@@ -1,0 +1,28 @@
+--- a/src/server.mjs
++++ b/src/server.mjs
+@@ -32,7 +32,7 @@ export const SURFACES = ['internal', 'public'];
+ const LOOPBACK = '127.0.0.1';
+ const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
+ const httpError = (status, message, extra = {}) => Object.assign(new Error(message), { status, ...extra });
+-const matchPath = (r, pathname) => r.path === pathname || Boolean(r.prefix && pathname.startsWith(r.prefix));
++const matchPath = (r, pathname) => r.path === pathname || Boolean(r.prefix && pathname.startsWith(r.prefix)) || Boolean(r.pattern && r.pattern.test(pathname));
+ export const routesFor = (surface) => (surface === 'public' ? ROUTES.filter((r) => r.public) : ROUTES);
+ 
+ const hasBody = (req) => Number(req.headers['content-length'] || 0) > 0 || Boolean(req.headers['transfer-encoding']);
+@@ -250,7 +250,15 @@ async function handle(req, res, surface) {
+         return send(res, 401, { error: 'bad key' });
+       }
+     }
+-    const out = await route.handler({ req, url, raw, payload, clientIp: ip, surface });
++    // Support regex-matched routes (e.g., src/routes/city-post.mjs) that expect (req, res, match)
++    if (route.pattern) {
++      const match = url.pathname.match(route.pattern);
++      const out = await route.handler(req, res, match);
++      if (res.writableEnded || res.headersSent) return;
++      const envelope = out && typeof out === 'object' && Number.isInteger(out.status);
++      return send(res, envelope ? out.status : 200, envelope ? (out.body ?? '') : out, { contentType: envelope ? out.contentType : undefined, verbatim: Boolean(envelope && out.verbatim) });
++    }
++    const out = await route.handler({ req, url, raw, payload, clientIp: ip, surface });
+     const envelope = out && typeof out === 'object' && Number.isInteger(out.status);
+     return send(res, envelope ? out.status : 200, envelope ? (out.body ?? '') : out, { contentType: envelope ? out.contentType : undefined, verbatim: Boolean(envelope && out.verbatim) });
+   } catch (e) {

@@ -1,0 +1,81 @@
+# Generated for Cloudflare account cf-bn-02 (augustus.ns.cloudflare.com+lauryn.ns.cloudflare.com)
+# Stores in this CF account: 12
+# SAFETY: Only narrow SEO routes are attached — /cart, /checkouts, /account, /admin NEVER invoke this Worker.
+
+name = "bn-edge-02"
+main = "../../worker/method-b-worker.mjs"
+compatibility_date = "2025-11-01"
+
+# Fill in your real Cloudflare account_id and KV namespace id for THIS account only:
+# account_id = "REPLACE_WITH_CF-BN-02_ACCOUNT_ID"
+
+[[kv_namespaces]]
+binding = "GUIDES_KV"
+id = "REPLACE_WITH_CF-BN-02_KV_NAMESPACE_ID"
+
+[vars]
+AUGMENT_ROBOTS = "1"
+INJECT_FOOTER_LINK = "0"
+
+routes = [
+  { pattern = "atlantabionova.com/blog", zone_name = "atlantabionova.com" },
+  { pattern = "atlantabionova.com/blog/*", zone_name = "atlantabionova.com" },
+  { pattern = "atlantabionova.com/llms.txt", zone_name = "atlantabionova.com" },
+  { pattern = "atlantabionova.com/sitemap-guides.xml", zone_name = "atlantabionova.com" },
+  { pattern = "atlantabionova.com/robots.txt", zone_name = "atlantabionova.com" },
+  { pattern = "bionovacharlotte.com/blog", zone_name = "bionovacharlotte.com" },
+  { pattern = "bionovacharlotte.com/blog/*", zone_name = "bionovacharlotte.com" },
+  { pattern = "bionovacharlotte.com/llms.txt", zone_name = "bionovacharlotte.com" },
+  { pattern = "bionovacharlotte.com/sitemap-guides.xml", zone_name = "bionovacharlotte.com" },
+  { pattern = "bionovacharlotte.com/robots.txt", zone_name = "bionovacharlotte.com" },
+  { pattern = "bionovadallas.com/blog", zone_name = "bionovadallas.com" },
+  { pattern = "bionovadallas.com/blog/*", zone_name = "bionovadallas.com" },
+  { pattern = "bionovadallas.com/llms.txt", zone_name = "bionovadallas.com" },
+  { pattern = "bionovadallas.com/sitemap-guides.xml", zone_name = "bionovadallas.com" },
+  { pattern = "bionovadallas.com/robots.txt", zone_name = "bionovadallas.com" },
+  { pattern = "bionovadenver.com/blog", zone_name = "bionovadenver.com" },
+  { pattern = "bionovadenver.com/blog/*", zone_name = "bionovadenver.com" },
+  { pattern = "bionovadenver.com/llms.txt", zone_name = "bionovadenver.com" },
+  { pattern = "bionovadenver.com/sitemap-guides.xml", zone_name = "bionovadenver.com" },
+  { pattern = "bionovadenver.com/robots.txt", zone_name = "bionovadenver.com" },
+  { pattern = "bionovahouston.com/blog", zone_name = "bionovahouston.com" },
+  { pattern = "bionovahouston.com/blog/*", zone_name = "bionovahouston.com" },
+  { pattern = "bionovahouston.com/llms.txt", zone_name = "bionovahouston.com" },
+  { pattern = "bionovahouston.com/sitemap-guides.xml", zone_name = "bionovahouston.com" },
+  { pattern = "bionovahouston.com/robots.txt", zone_name = "bionovahouston.com" },
+  { pattern = "bionovalasvegas.com/blog", zone_name = "bionovalasvegas.com" },
+  { pattern = "bionovalasvegas.com/blog/*", zone_name = "bionovalasvegas.com" },
+  { pattern = "bionovalasvegas.com/llms.txt", zone_name = "bionovalasvegas.com" },
+  { pattern = "bionovalasvegas.com/sitemap-guides.xml", zone_name = "bionovalasvegas.com" },
+  { pattern = "bionovalasvegas.com/robots.txt", zone_name = "bionovalasvegas.com" },
+  { pattern = "bionovanashville.com/blog", zone_name = "bionovanashville.com" },
+  { pattern = "bionovanashville.com/blog/*", zone_name = "bionovanashville.com" },
+  { pattern = "bionovanashville.com/llms.txt", zone_name = "bionovanashville.com" },
+  { pattern = "bionovanashville.com/sitemap-guides.xml", zone_name = "bionovanashville.com" },
+  { pattern = "bionovanashville.com/robots.txt", zone_name = "bionovanashville.com" },
+  { pattern = "bionovaphoenix.com/blog", zone_name = "bionovaphoenix.com" },
+  { pattern = "bionovaphoenix.com/blog/*", zone_name = "bionovaphoenix.com" },
+  { pattern = "bionovaphoenix.com/llms.txt", zone_name = "bionovaphoenix.com" },
+  { pattern = "bionovaphoenix.com/sitemap-guides.xml", zone_name = "bionovaphoenix.com" },
+  { pattern = "bionovaphoenix.com/robots.txt", zone_name = "bionovaphoenix.com" },
+  { pattern = "bionovaraleigh.com/blog", zone_name = "bionovaraleigh.com" },
+  { pattern = "bionovaraleigh.com/blog/*", zone_name = "bionovaraleigh.com" },
+  { pattern = "bionovaraleigh.com/llms.txt", zone_name = "bionovaraleigh.com" },
+  { pattern = "bionovaraleigh.com/sitemap-guides.xml", zone_name = "bionovaraleigh.com" },
+  { pattern = "bionovaraleigh.com/robots.txt", zone_name = "bionovaraleigh.com" },
+  { pattern = "bionovasanantonio.com/blog", zone_name = "bionovasanantonio.com" },
+  { pattern = "bionovasanantonio.com/blog/*", zone_name = "bionovasanantonio.com" },
+  { pattern = "bionovasanantonio.com/llms.txt", zone_name = "bionovasanantonio.com" },
+  { pattern = "bionovasanantonio.com/sitemap-guides.xml", zone_name = "bionovasanantonio.com" },
+  { pattern = "bionovasanantonio.com/robots.txt", zone_name = "bionovasanantonio.com" },
+  { pattern = "bionovasandiego.com/blog", zone_name = "bionovasandiego.com" },
+  { pattern = "bionovasandiego.com/blog/*", zone_name = "bionovasandiego.com" },
+  { pattern = "bionovasandiego.com/llms.txt", zone_name = "bionovasandiego.com" },
+  { pattern = "bionovasandiego.com/sitemap-guides.xml", zone_name = "bionovasandiego.com" },
+  { pattern = "bionovasandiego.com/robots.txt", zone_name = "bionovasandiego.com" },
+  { pattern = "bionovaseattle.com/blog", zone_name = "bionovaseattle.com" },
+  { pattern = "bionovaseattle.com/blog/*", zone_name = "bionovaseattle.com" },
+  { pattern = "bionovaseattle.com/llms.txt", zone_name = "bionovaseattle.com" },
+  { pattern = "bionovaseattle.com/sitemap-guides.xml", zone_name = "bionovaseattle.com" },
+  { pattern = "bionovaseattle.com/robots.txt", zone_name = "bionovaseattle.com" },
+]

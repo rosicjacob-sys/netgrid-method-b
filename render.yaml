@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: netgrid-method-b-guide
+    runtime: static
+    buildCommand: echo "static guide - no build step"
+    staticPublishPath: ./site
+    autoDeploy: true
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+    routes:
+      - type: rewrite
+        source: /
+        destination: /index.html

@@ -1,0 +1,26 @@
+# Generated for Cloudflare account cf-bn-01 (kip.ns.cloudflare.com+novalee.ns.cloudflare.com)
+# Stores in this CF account: 1
+# SAFETY: Only narrow SEO routes are attached — /cart, /checkouts, /account, /admin NEVER invoke this Worker.
+
+name = "bn-edge-01"
+main = "../../worker/method-b-worker.mjs"
+compatibility_date = "2025-11-01"
+
+# Fill in your real Cloudflare account_id and KV namespace id for THIS account only:
+# account_id = "REPLACE_WITH_CF-BN-01_ACCOUNT_ID"
+
+[[kv_namespaces]]
+binding = "GUIDES_KV"
+id = "REPLACE_WITH_CF-BN-01_KV_NAMESPACE_ID"
+
+[vars]
+AUGMENT_ROBOTS = "1"
+INJECT_FOOTER_LINK = "0"
+
+routes = [
+  { pattern = "bionovaflorida.com/blog", zone_name = "bionovaflorida.com" },
+  { pattern = "bionovaflorida.com/blog/*", zone_name = "bionovaflorida.com" },
+  { pattern = "bionovaflorida.com/llms.txt", zone_name = "bionovaflorida.com" },
+  { pattern = "bionovaflorida.com/sitemap-guides.xml", zone_name = "bionovaflorida.com" },
+  { pattern = "bionovaflorida.com/robots.txt", zone_name = "bionovaflorida.com" },
+]

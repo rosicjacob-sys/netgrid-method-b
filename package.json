@@ -1,0 +1,16 @@
+{
+  "name": "netgrid-method-b",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NetGrid Method B (Cloudflare Worker edge delivery) — production worker, HTML/schema renderer, NetGrid-to-KV sync engine, 41-store BioNova fleet manifest, verification suite, and free Render developer playbook",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "sync:dry": "node scripts/sync-to-kv.mjs --brand bionova --source-dir ../222-TOD/out/seo-city --dry-run",
+    "gen:wrangler": "node scripts/generate-wrangler-configs.mjs",
+    "verify:edge": "node scripts/verify-store-edge.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
